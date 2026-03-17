@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BMI Calculator</title>
+</head>
+<body>
+
+<h2>BMI Calculator</h2>
+
+Enter Weight (kg):
+<input type="number" id="weight" onkeyup="calculateBMI()"><br><br>
+
+Enter Height (m):
+<input type="number" id="height" step="0.01" onkeyup="calculateBMI()"><br><br>
+
+<h3 id="bmi"></h3>
+<h3 id="status"></h3>
+
+<script>
+function calculateBMI() {
+    let weight = Number(document.getElementById("weight").value);
+    let height = Number(document.getElementById("height").value);
+
+    if (weight > 0 && height > 0) {
+        let bmi = weight / (height * height);
+        document.getElementById("bmi").innerHTML = "BMI: " + bmi.toFixed(2);
+
+        let status = "";
+
+        if (bmi < 18) {
+            status = "Underweight";
+        } else if (bmi >= 18 && bmi <= 25) {
+            status = "Normal";
+        } else if (bmi > 25 && bmi <= 30) {
+            status = "Overweight";
+        } else {
+            status = "Obese";
+        }
+
+        document.getElementById("status").innerHTML = "Status: " + status;
+    }
+}
+</script>
+
+</body>
+</html>
